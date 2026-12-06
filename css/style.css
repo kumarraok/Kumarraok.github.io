@@ -335,3 +335,7 @@ html{scroll-padding-top:0}
 @media(max-width:1000px){#connect{min-height:calc(100vh - 150px)}}
 @media(max-width:1180px){.shell .hero-visual{order:-1}.portrait{width:min(100%,230px);margin:0}.portrait:before{display:none}.ai-badge{left:auto;right:-14px;bottom:44px;width:54px;height:54px}.ai-badge b{font-size:20px}.shell .hero-inner{padding-top:40px}}
 @media(max-width:1180px){.shell .hero-visual{transform:none;margin:0}.portrait figcaption{font-size:8px;letter-spacing:.1em}}
+.portrait figcaption{flex-direction:column;justify-content:flex-end;gap:3px;left:16px;right:16px;bottom:14px;letter-spacing:.14em;text-transform:uppercase}
+.portrait figcaption b{font-size:11px;font-weight:700;color:#fff;letter-spacing:.18em}
+.portrait figcaption span{font-size:9px;color:#e6cc9a;font-weight:600}
+@media(max-width:1180px){.portrait figcaption b{font-size:10px}.portrait figcaption span{font-size:8px;letter-spacing:.1em}}
