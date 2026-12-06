@@ -213,3 +213,67 @@ h2{color:#fff}h2 em,.impact-head h2 em,.expertise-head h2 em,.quote-section bloc
  article,.role{break-inside:avoid;background:none!important;border-color:#ccc!important}
  a{color:#111!important}
 }
+
+/* ===== LEFT SIDEBAR + TABS ===== */
+html{scroll-padding-top:0}
+.rail{position:fixed;left:0;top:0;bottom:0;width:272px;z-index:30;background:linear-gradient(180deg,#0a1527,#060d19);border-right:1px solid var(--line);padding:34px 26px 28px;display:flex;flex-direction:column;gap:38px;overflow-y:auto}
+.rail .wordmark{font-size:12px;line-height:1.5;gap:14px;color:#fff}
+.rail .monogram{height:44px;width:44px;font-size:26px;flex:none}
+.rail .menu{display:none}
+.rail .nav{display:flex;flex-direction:column;align-items:stretch;gap:4px;position:static;background:none;padding:0;font-size:14px;color:var(--tx2)}
+.rail .nav a{display:flex;align-items:baseline;gap:14px;padding:13px 14px;border-left:2px solid transparent;color:var(--tx2);transition:background .2s,color .2s,border-color .2s}
+.rail .nav a:after{display:none}
+.rail .nav a i{font:normal 700 10px "DM Sans";letter-spacing:.15em;color:#ffffff55;transition:color .2s}
+.rail .nav a:hover{background:#ffffff08;color:#fff}
+.rail .nav a.active{color:#fff;border-left-color:var(--gold);background:linear-gradient(90deg,#c8a66b1c,transparent)}
+.rail .nav a.active i{color:var(--gold2)}
+.rail-foot{margin-top:auto;display:flex;flex-direction:column;gap:18px}
+.rail-id{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--tx3);padding-top:20px;border-top:1px solid var(--line)}
+.rail-id b{color:var(--gold2);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.rail-foot .btn{justify-content:space-between}
+.shell{margin-left:272px;min-height:100vh;display:flex;flex-direction:column}
+.main{flex:1}
+.shell .wrap{width:min(1100px,100% - 72px)}
+.shell .header{display:none}
+
+/* tabs */
+.js .panel{display:none}
+.js .panel.active{display:block;animation:panelIn .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes panelIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-inner{min-height:calc(100vh - 130px)}
+.next-wrap{padding:0 0 70px}
+.next{display:flex;align-items:center;gap:20px;border:1px solid #c8a66b55;padding:22px 28px;background:linear-gradient(90deg,#c8a66b14,transparent);transition:border-color .25s,padding .25s}
+.next small{font-size:10px;letter-spacing:.2em;font-weight:700;color:var(--gold2)}
+.next span{font:500 clamp(20px,2.4vw,28px) "Playfair Display",serif;color:#fff;flex:1}
+.next b{font-size:22px;font-weight:400;color:var(--gold2);transition:transform .25s}
+.next:hover{border-color:var(--gold);padding-left:36px}.next:hover b{transform:translateX(6px)}
+.quote-section{padding-top:70px;padding-bottom:80px}
+
+@media(max-width:1300px){.principle-list{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1180px){.hero-inner{grid-template-columns:1fr;min-height:0;padding:80px 0 60px}.patent-grid{grid-template-columns:1fr 1fr}.impact-cards{grid-template-columns:1fr 1fr}.principle-list{grid-template-columns:1fr 1fr}}
+
+/* narrow screens: sidebar becomes top bar */
+@media(max-width:1000px){
+ .rail{right:0;bottom:auto;width:auto;height:66px;flex-direction:row;align-items:center;justify-content:space-between;padding:0 5vw;gap:0;border-right:0;border-bottom:1px solid var(--line);background:#070f1cee;backdrop-filter:blur(14px);overflow:visible}
+ .rail .monogram{height:36px;width:36px;font-size:20px}
+ .rail .wordmark{font-size:11px}.rail .wordmark span:last-child br{display:none}
+ .rail .menu{display:flex;flex-direction:column;gap:5px;background:none;border:0;padding:10px}
+ .rail .menu i{width:22px;height:1px;background:#fff}
+ .rail .nav{display:none;position:absolute;top:66px;left:0;right:0;background:#070f1cf8;padding:12px 5vw 22px;border-bottom:1px solid var(--line);flex-direction:column}
+ .rail .nav.open{display:flex}
+ .rail-foot{display:none}
+ .shell{margin-left:0;padding-top:66px}
+ html{scroll-padding-top:76px}
+ .shell .wrap{width:min(1100px,100% - 12vw)}
+ .hero-inner{padding:60px 0 50px}
+}
+@media(max-width:700px){.patent-grid,.impact-cards,.principle-list{grid-template-columns:1fr}.next{padding:18px 20px}}
+@media(max-width:480px){.impact-cards{grid-template-columns:1fr}.shell .wrap{width:min(1100px,100% - 10vw)}}
+
+@media print{
+ .rail,.next-wrap{display:none!important}
+ .shell{margin:0!important;padding:0!important}
+ .js .panel{display:block!important;animation:none!important}
+}
+.shell .hero-visual{flex-direction:column;gap:20px}
+.shell .visual-note{position:static;width:min(100%,440px);text-align:right}

@@ -12,3 +12,14 @@ const io=new IntersectionObserver(([x])=>{if(!x.isIntersecting)return;io.disconn
 
 /* lazy YouTube embed (loads only on click) */
 document.querySelectorAll('.video[data-yt]').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='TEDx talk';b.replaceChildren(f);},{once:true}));
+
+/* tabs: hash routing between panels; deep links to inner sections still work */
+(()=>{const panels=[...document.querySelectorAll('.panel')],tabs=[...document.querySelectorAll('.nav a[data-tab]')];if(!panels.length)return;
+const names={overview:'Overview',career:'Career & Impact',expertise:'Expertise',innovation:'Innovation',connect:'Connect'};
+function show(first){const h=decodeURIComponent(location.hash.slice(1));let el=h&&document.getElementById(h);let panel=el&&(el.classList.contains('panel')?el:el.closest('.panel'));
+if(!panel){panel=panels[0];el=null;}
+panels.forEach(p=>p.classList.toggle('active',p===panel));
+tabs.forEach(a=>{const on=a.dataset.tab===panel.id;a.classList.toggle('active',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});
+document.title=(panel.id==='overview'?'':names[panel.id]+' | ')+'Kumar Krishnagi'+(panel.id==='overview'?' | Enterprise AI & Transformation':'');
+requestAnimationFrame(()=>{(el&&el!==panel)?el.scrollIntoView():window.scrollTo({top:0,behavior:first?'auto':'smooth'});});}
+addEventListener('hashchange',()=>show(false));show(true);})();
