@@ -278,3 +278,11 @@ html{scroll-padding-top:0}
 .shell .hero-visual{flex-direction:column;gap:20px}
 .shell .visual-note{position:static;width:min(100%,440px);text-align:right}
 .contact-list .email-link{color:var(--gold2)}.contact-list .email-link span{color:#fff}
+
+/* paired quotes */
+.quote-pair{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:10px 0 36px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.quote-pair figure{margin:0;padding:48px 24px 52px;position:relative}
+.quote-pair figure+figure{border-left:1px solid var(--line)}
+.quote-pair .q-step{display:block;font-size:10px;letter-spacing:.22em;font-weight:700;color:var(--gold2);margin-bottom:22px}
+.quote-section .quote-pair blockquote{font-size:clamp(28px,3.6vw,46px);margin:0}
+@media(max-width:820px){.quote-pair{grid-template-columns:1fr}.quote-pair figure+figure{border-left:0;border-top:1px solid var(--line)}.quote-pair figure{padding:36px 8px}}
