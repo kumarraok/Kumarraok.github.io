@@ -339,3 +339,10 @@ html{scroll-padding-top:0}
 .portrait figcaption b{font-size:11px;font-weight:700;color:#fff;letter-spacing:.18em}
 .portrait figcaption span{font-size:9px;color:#e6cc9a;font-weight:600}
 @media(max-width:1180px){.portrait figcaption b{font-size:10px}.portrait figcaption span{font-size:8px;letter-spacing:.1em}}
+.portrait:after{background:linear-gradient(180deg,transparent 45%,#070f1cee)}
+.portrait figcaption{left:18px;right:18px;bottom:18px;gap:5px;text-transform:none;letter-spacing:0}
+.portrait figcaption b{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.portrait figcaption span{font-size:14px;font-weight:600;letter-spacing:.01em;color:#e6cc9a}
+@media(max-width:1180px){.portrait figcaption{left:14px;right:14px;bottom:14px}.portrait figcaption b{font-size:13px;letter-spacing:.12em}.portrait figcaption span{font-size:12px;letter-spacing:0}}
+.ai-badge{left:auto;right:-22px;bottom:auto;top:46%}
+@media(max-width:1180px){.ai-badge{right:-14px;top:auto;bottom:70px}}
