@@ -277,3 +277,4 @@ html{scroll-padding-top:0}
 }
 .shell .hero-visual{flex-direction:column;gap:20px}
 .shell .visual-note{position:static;width:min(100%,440px);text-align:right}
+.contact-list .email-link{color:var(--gold2)}.contact-list .email-link span{color:#fff}
