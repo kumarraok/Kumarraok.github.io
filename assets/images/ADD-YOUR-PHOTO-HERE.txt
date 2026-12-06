@@ -1,0 +1,1 @@
+Optional: add your professional portrait to this folder. Then update index.html to display it.
