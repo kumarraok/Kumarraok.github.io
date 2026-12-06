@@ -1,6 +1,6 @@
 const toggle=document.querySelector('.menu');const nav=document.querySelector('.nav');if(toggle&&nav){toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');}));}document.getElementById('year').textContent=new Date().getFullYear();
 /* scroll reveal */
-(()=>{const sel='.patent-grid article,.timeline li,.article-list a,.pull,.hero-text,.hero-visual,.numbers-grid>div,.profile-grid>*,.impact-head,.impact-cards article,.expertise-head,.focus-grid article,.ideas-grid>*,.quote-section>*,.contact-grid>*';
+(()=>{const sel='.role,.talk-grid>*,.patent-grid article,.timeline li,.article-list a,.pull,.hero-text,.hero-visual,.numbers-grid>div,.profile-grid>*,.impact-head,.impact-cards article,.expertise-head,.focus-grid article,.ideas-grid>*,.quote-section>*,.contact-grid>*';
 const els=[...document.querySelectorAll(sel)];els.forEach(e=>{e.classList.add('reveal');const sib=[...e.parentElement.children].indexOf(e);e.style.setProperty('--d',(sib%4)*0.08+'s');});
 if(!('IntersectionObserver'in window)){els.forEach(e=>e.classList.add('in'));return;}
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});els.forEach(e=>io.observe(e));})();
@@ -9,3 +9,6 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.targ
 (()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 document.querySelectorAll('.numbers strong').forEach(el=>{const m=el.firstChild.textContent.match(/^(\D*)(\d+)(\D*)$/);if(!m)return;const [,pre,n,post]=m,end=+n,suf=el.querySelector('span');
 const io=new IntersectionObserver(([x])=>{if(!x.isIntersecting)return;io.disconnect();const t0=performance.now();(function f(t){const p=Math.min((t-t0)/1200,1),v=Math.round(end*(1-Math.pow(1-p,3)));el.firstChild.textContent=pre+v+post;if(p<1)requestAnimationFrame(f);})(t0);});io.observe(el);});})();
+
+/* lazy YouTube embed (loads only on click) */
+document.querySelectorAll('.video[data-yt]').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='TEDx talk';b.replaceChildren(f);},{once:true}));
