@@ -353,9 +353,6 @@ html{scroll-padding-top:0}
 .btn-ghost{border:1px solid #c8a66b66;color:#fff;transition:background .2s,border-color .2s}
 .btn-ghost span{color:var(--gold2)}
 .btn-ghost:hover{background:#c8a66b18;border-color:var(--gold)}
-.rail .nav a.nav-cta{margin-top:10px;border:1px solid #c8a66b77;border-left:1px solid #c8a66b77;color:#fff;background:#c8a66b14}
-.rail .nav a.nav-cta span:after{content:" ↗";color:var(--gold2)}
-.rail .nav a.nav-cta:hover,.rail .nav a.nav-cta.active{background:#c8a66b2e;border-color:var(--gold)}
 .cta-strip{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:8px auto 22px;padding:26px 30px;border:1px solid #c8a66b55;background:linear-gradient(100deg,#c8a66b1c,#12233b 70%)}
 .cta-strip b{display:block;font:500 clamp(22px,2.6vw,30px) "Playfair Display",serif;color:#fff;margin-bottom:4px}
 .cta-strip span{font-size:14px;color:var(--tx2)}
@@ -405,27 +402,16 @@ html{scroll-padding-top:0}
  #overview .ai-badge{width:52px;height:52px;top:30%;right:-18px}#overview .ai-badge b{font-size:20px}
 }
 
-/* ===== contact popup (Get in touch) ===== */
-.modal[hidden]{display:none}
-.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:#030810cc;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:fadeIn .25s ease}
-.modal-card{position:relative;width:min(920px,100%);max-height:calc(100vh - 48px);overflow:auto;background:radial-gradient(600px 360px at 0 100%,#2a4a7a30,transparent 60%),linear-gradient(160deg,#10223a,#0a1424);border:1px solid #c8a66b66;border-top:2px solid var(--gold);box-shadow:0 40px 100px #000a;padding:54px 54px 46px;animation:popIn .35s cubic-bezier(.2,.7,.2,1)}
-.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.modal h2{font-size:clamp(38px,4.6vw,58px);margin:0 0 18px}
-.modal p{margin:0;font-size:15px;line-height:1.75;color:var(--tx2);max-width:400px}
-.modal .section-label{margin-bottom:22px}
-.modal .contact-list a{padding:20px 0;font-size:16px}
-.modal .contact-list .email-link{font-size:18px;color:var(--gold2)}.modal .contact-list .email-link span{color:#fff}
-.modal-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border:1px solid var(--line);background:#ffffff08;color:#fff;font-size:16px;cursor:pointer;transition:background .2s,border-color .2s}
-.modal-close:hover{background:#c8a66b22;border-color:var(--gold)}
-body.modal-open{overflow:hidden}
-@keyframes fadeIn{from{opacity:0}}
-@keyframes popIn{from{opacity:0;transform:translateY(18px) scale(.98)}}
-@media(max-width:760px){.modal{padding:12px}.modal-card{padding:50px 24px 28px}.modal-grid{grid-template-columns:1fr;gap:28px}}
-@media print{.modal{display:none!important}}
-.modal .contact-list{margin-top:36px}@media(max-width:760px){.modal .contact-list{margin-top:0}}
 .idea-badge{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:7px 14px;border:1px solid #c8a66b77;background:#c8a66b14;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--gold2);text-transform:uppercase}
 .idea-badge i{width:7px;height:7px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 4px #c8a66b22}
 .idea-badge span{font-weight:500;letter-spacing:.04em;text-transform:none;color:var(--tx2)}
 .idea-badge{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px 16px 10px 18px;border:0;border-left:3px solid var(--gold);background:linear-gradient(90deg,#c8a66b22,transparent);text-transform:none;letter-spacing:0}
 .idea-badge b{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
 .idea-badge span{font-size:13px;font-weight:400;letter-spacing:.02em;color:var(--tx2)}
+
+/* sidebar: role + contact sit right under the tabs */
+.rail-foot{margin-top:0}
+.rail-id{padding-top:22px}
+.footer-mail{color:var(--gold2);font-size:11px}
+@media(min-width:1001px){.footer-inner{gap:20px}}
+@media(min-width:1001px){.footer-mail{display:none}}
