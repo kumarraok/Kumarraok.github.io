@@ -23,3 +23,7 @@ tabs.forEach(a=>{const on=a.dataset.tab===panel.id;a.classList.toggle('active',o
 document.title=(panel.id==='overview'?'':names[panel.id]+' | ')+'Kumar Krishnagi'+(panel.id==='overview'?' | Chief AI Officer · AI in Banking':'');
 requestAnimationFrame(()=>{(el&&el!==panel)?el.scrollIntoView():window.scrollTo({top:0,behavior:first?'auto':'smooth'});});}
 addEventListener('hashchange',()=>show(false));show(true);})();
+
+/* phones: show first 6 patents, expand on demand */
+(()=>{const b=document.querySelector('.show-more'),g=document.getElementById('patent-grid');if(!b||!g)return;
+b.addEventListener('click',()=>{const on=g.classList.toggle('expanded');b.setAttribute('aria-expanded',String(on));b.firstChild.textContent=on?'Show fewer patents ':'Show all 12 patents ';b.querySelector('span').textContent=on?'↑':'↓';});})();
