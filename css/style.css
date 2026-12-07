@@ -346,3 +346,21 @@ html{scroll-padding-top:0}
 @media(max-width:1180px){.portrait figcaption{left:14px;right:14px;bottom:14px}.portrait figcaption b{font-size:13px;letter-spacing:.12em}.portrait figcaption span{font-size:12px;letter-spacing:0}}
 .ai-badge{left:auto;right:-22px;bottom:auto;top:46%}
 @media(max-width:1180px){.ai-badge{right:-14px;top:auto;bottom:70px}}
+
+/* contact access */
+.rail-btns{display:flex;flex-direction:column;gap:10px}
+.rail-btns .btn{justify-content:space-between}
+.btn-ghost{border:1px solid #c8a66b66;color:#fff;transition:background .2s,border-color .2s}
+.btn-ghost span{color:var(--gold2)}
+.btn-ghost:hover{background:#c8a66b18;border-color:var(--gold)}
+.rail .nav a.nav-cta{margin-top:10px;border:1px solid #c8a66b77;border-left:1px solid #c8a66b77;color:#fff;background:#c8a66b14}
+.rail .nav a.nav-cta span:after{content:" ↗";color:var(--gold2)}
+.rail .nav a.nav-cta:hover,.rail .nav a.nav-cta.active{background:#c8a66b2e;border-color:var(--gold)}
+.cta-strip{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:8px auto 22px;padding:26px 30px;border:1px solid #c8a66b55;background:linear-gradient(100deg,#c8a66b1c,#12233b 70%)}
+.cta-strip b{display:block;font:500 clamp(22px,2.6vw,30px) "Playfair Display",serif;color:#fff;margin-bottom:4px}
+.cta-strip span{font-size:14px;color:var(--tx2)}
+.cta-btns{display:flex;gap:12px;flex:none}
+.cta-btns .btn{gap:18px}
+@media(max-width:820px){.cta-strip{flex-direction:column;align-items:flex-start}.cta-btns{flex-wrap:wrap}}
+@media print{.cta-strip,.rail-btns{display:none!important}}
+.btn-gold span{color:#0a1424}
