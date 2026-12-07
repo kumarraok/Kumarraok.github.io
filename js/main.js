@@ -16,10 +16,22 @@ document.querySelectorAll('.video[data-yt]').forEach(b=>b.addEventListener('clic
 /* tabs: hash routing between panels; deep links to inner sections still work */
 (()=>{const panels=[...document.querySelectorAll('.panel')],tabs=[...document.querySelectorAll('.nav a[data-tab]')];if(!panels.length)return;
 const names={overview:'Overview',career:'Career & Impact',expertise:'Expertise',innovation:'Innovation',connect:'Connect'};
-function show(first){const h=decodeURIComponent(location.hash.slice(1));let el=h&&document.getElementById(h);let panel=el&&(el.classList.contains('panel')?el:el.closest('.panel'));
+let cur='overview';
+function show(first){let h=decodeURIComponent(location.hash.slice(1));if(h==='connect'){window.openContact&&window.openContact();h=first?'':cur;}let el=h&&document.getElementById(h);let panel=el&&(el.classList.contains('panel')?el:el.closest('.panel'));
 if(!panel){panel=panels[0];el=null;}
-panels.forEach(p=>p.classList.toggle('active',p===panel));
+cur=panel.id;panels.forEach(p=>p.classList.toggle('active',p===panel));
 tabs.forEach(a=>{const on=a.dataset.tab===panel.id;a.classList.toggle('active',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});
 document.title=(panel.id==='overview'?'':names[panel.id]+' | ')+'Kumar Krishnagi'+(panel.id==='overview'?' | Enterprise AI & Transformation':'');
 requestAnimationFrame(()=>{(el&&el!==panel)?el.scrollIntoView():window.scrollTo({top:0,behavior:first?'auto':'smooth'});});}
 addEventListener('hashchange',()=>show(false));show(true);})();
+
+
+/* Get in touch popup */
+(()=>{const m=document.getElementById('contact-modal');if(!m)return;const cta=document.querySelector('[data-modal="contact-modal"]');let back=null;
+function open(){if(!m.hidden)return;back=document.activeElement;m.hidden=false;document.body.classList.add('modal-open');cta&&cta.classList.add('active');m.querySelector('.modal-close').focus();}
+function close(){if(m.hidden)return;m.hidden=true;document.body.classList.remove('modal-open');cta&&cta.classList.remove('active');if(location.hash==='#connect')history.replaceState(null,'',location.pathname+location.search+'#'+(document.querySelector('.panel.active')||{}).id);back&&back.focus&&back.focus();}
+window.openContact=open;
+m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.modal-close'))close();});
+addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'&&!m.hidden){const f=[...m.querySelectorAll('a[href],button')];const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
+document.querySelectorAll('a[href="#connect"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open();}));
+})();

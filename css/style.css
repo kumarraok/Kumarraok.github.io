@@ -404,3 +404,22 @@ html{scroll-padding-top:0}
  #overview .portrait figcaption span{font-size:12px}
  #overview .ai-badge{width:52px;height:52px;top:30%;right:-18px}#overview .ai-badge b{font-size:20px}
 }
+
+/* ===== contact popup (Get in touch) ===== */
+.modal[hidden]{display:none}
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:#030810cc;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:fadeIn .25s ease}
+.modal-card{position:relative;width:min(920px,100%);max-height:calc(100vh - 48px);overflow:auto;background:radial-gradient(600px 360px at 0 100%,#2a4a7a30,transparent 60%),linear-gradient(160deg,#10223a,#0a1424);border:1px solid #c8a66b66;border-top:2px solid var(--gold);box-shadow:0 40px 100px #000a;padding:54px 54px 46px;animation:popIn .35s cubic-bezier(.2,.7,.2,1)}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.modal h2{font-size:clamp(38px,4.6vw,58px);margin:0 0 18px}
+.modal p{margin:0;font-size:15px;line-height:1.75;color:var(--tx2);max-width:400px}
+.modal .section-label{margin-bottom:22px}
+.modal .contact-list a{padding:20px 0;font-size:16px}
+.modal .contact-list .email-link{font-size:18px;color:var(--gold2)}.modal .contact-list .email-link span{color:#fff}
+.modal-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border:1px solid var(--line);background:#ffffff08;color:#fff;font-size:16px;cursor:pointer;transition:background .2s,border-color .2s}
+.modal-close:hover{background:#c8a66b22;border-color:var(--gold)}
+body.modal-open{overflow:hidden}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes popIn{from{opacity:0;transform:translateY(18px) scale(.98)}}
+@media(max-width:760px){.modal{padding:12px}.modal-card{padding:50px 24px 28px}.modal-grid{grid-template-columns:1fr;gap:28px}}
+@media print{.modal{display:none!important}}
+.modal .contact-list{margin-top:36px}@media(max-width:760px){.modal .contact-list{margin-top:0}}
