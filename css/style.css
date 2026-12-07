@@ -415,3 +415,7 @@ html{scroll-padding-top:0}
 .footer-mail{color:var(--gold2);font-size:11px}
 @media(min-width:1001px){.footer-inner{gap:20px}}
 @media(min-width:1001px){.footer-mail{display:none}}
+.profile-lite p{font-size:18px;line-height:1.7;color:#c4cfdd}
+.profile-lite .text-link{font-size:14px}
+@media(min-width:1001px) and (max-height:860px){.profile-lite p{font-size:16.5px;line-height:1.6}}
+@media(max-width:560px){.profile-lite p{font-size:16.5px}}
