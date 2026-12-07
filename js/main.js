@@ -20,6 +20,6 @@ function show(first){const h=decodeURIComponent(location.hash.slice(1));let el=h
 if(!panel){panel=panels[0];el=null;}
 panels.forEach(p=>p.classList.toggle('active',p===panel));
 tabs.forEach(a=>{const on=a.dataset.tab===panel.id;a.classList.toggle('active',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});
-document.title=(panel.id==='overview'?'':names[panel.id]+' | ')+'Kumar Krishnagi'+(panel.id==='overview'?' | Enterprise AI & Transformation':'');
+document.title=(panel.id==='overview'?'':names[panel.id]+' | ')+'Kumar Krishnagi'+(panel.id==='overview'?' | Chief AI Officer · AI in Banking':'');
 requestAnimationFrame(()=>{(el&&el!==panel)?el.scrollIntoView():window.scrollTo({top:0,behavior:first?'auto':'smooth'});});}
 addEventListener('hashchange',()=>show(false));show(true);})();
